@@ -1,0 +1,75 @@
+.pagina-inicial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--col-spacing-4);
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-top: var(--col-spacing-6);
+  background: var(--col-surface-primary);
+}
+
+.saudacao,
+.sua-conta,
+.acoes-rapidas,
+.historico { padding-inline: var(--col-spacing-4); }
+
+.saudacao h1 {
+  margin: 0;
+  font: 600 24px/32px var(--col-font-family);
+}
+
+.sua-conta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--col-spacing-3);
+  min-height: 267px;
+  padding-bottom: var(--col-spacing-4);
+}
+
+.sua-conta .col-account-card {
+  width: 100%;
+  padding: calc(var(--col-spacing-4) - 1px);
+}
+
+.acoes-rapidas { padding-bottom: var(--col-spacing-4); }
+.atalhos-bancarios { display: flex; gap: var(--col-spacing-2); }
+.atalhos-bancarios .col-quick-action {
+  flex: 1;
+  min-width: 0;
+  padding: calc(var(--col-spacing-3) - 1px);
+  cursor: default;
+}
+
+.historico {
+  display: flex;
+  flex-direction: column;
+  gap: var(--col-spacing-2);
+  padding-bottom: var(--col-spacing-4);
+}
+.historico-cabecalho { display: flex; align-items: center; }
+.lista-movimentacoes {
+  border: 1px solid var(--col-border-primary);
+  border-radius: var(--col-radius-md);
+  overflow: hidden;
+}
+.movimentacao { position: relative; }
+.movimentacao .col-transaction {
+  width: 100%;
+  padding: calc(var(--col-spacing-4) - 1px);
+}
+.movimentacao .col-transaction-amount { visibility: hidden; white-space: nowrap; }
+.movimentacao-valor {
+  position: absolute;
+  top: var(--col-spacing-4);
+  right: var(--col-spacing-4);
+  font: 400 16px/24px var(--col-font-family);
+  font-variant-numeric: tabular-nums;
+}
+.movimentacao[data-entrada="true"] .movimentacao-valor { color: var(--col-status-success); }
+
+@media (max-width: 360px) {
+  .movimentacao-valor { top: auto; bottom: var(--col-spacing-4); left: var(--col-spacing-4); right: auto; }
+  .movimentacao .col-transaction-meta { min-height: 24px; }
+}
