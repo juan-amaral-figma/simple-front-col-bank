@@ -50,3 +50,4 @@ vendor/
 ```
 
 Vite, TypeScript, lint, and browser-test configuration files remain at the project root. Begin each workshop implementation from the same saved baseline; the starter contains no banking screens, routing, or mock data.
+# simple-front-col-bank
